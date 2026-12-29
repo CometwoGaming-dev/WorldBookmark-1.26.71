@@ -1,5 +1,7 @@
 #include "storage/BookmarkStorage.hpp"
 #include <nlohmann/json.hpp>
+#include <chrono>
+#include <string>
 #include <fstream>
 #include <system_error>
 
@@ -39,7 +41,19 @@ bool BookmarkStorage::load(std::vector<Bookmark>& out, std::string& error) const
         std::ifstream in(file_); if (!in) { error="Cannot open bookmark database"; return false; }
         json root; in >> root;
         if (!root.is_object() || root.value("schemaVersion",0) != 1 || !root.contains("bookmarks") || !root["bookmarks"].is_array()) { error="Unsupported or corrupted bookmark database"; return false; }
-        for (const auto& item: root["bookmarks"]) { Bookmark b; if (decode(item,b)) out.push_back(std::move(b)); }
+        bool damaged = false;
+        for (const auto& item: root["bookmarks"]) {
+            Bookmark b;
+            if (decode(item,b)) out.push_back(std::move(b));
+            else damaged = true;
+        }
+        if (damaged) {
+            // Keep a copy of the original: the next save drops the damaged entries.
+            const auto stamp = std::chrono::system_clock::now().time_since_epoch().count();
+            auto backup = file_; backup += ".damaged-" + std::to_string(stamp);
+            std::error_code ec; std::filesystem::copy_file(file_, backup, ec);
+            if (ec) { out.clear(); error="Cannot back up damaged bookmark database: "+ec.message(); return false; }
+        }
         return true;
     } catch (const std::exception& e) { error=std::string("Invalid JSON: ")+e.what(); return false; }
 }
