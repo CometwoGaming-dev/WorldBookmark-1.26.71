@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "defaultCategory": "General",
+  "showCoordinates": true,
+  "showDistance": true,
+  "showMarkers": false
+}

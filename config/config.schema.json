@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "enabled": {"type": "boolean", "title": "Enable World Bookmark", "default": true},
+    "defaultCategory": {"type": "string", "title": "Default category", "default": "General"},
+    "showCoordinates": {"type": "boolean", "title": "Show coordinates", "default": true},
+    "showDistance": {"type": "boolean", "title": "Show distance", "default": true},
+    "showMarkers": {"type": "boolean", "title": "Show markers", "default": false}
+  }
+}
