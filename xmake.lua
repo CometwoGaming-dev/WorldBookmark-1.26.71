@@ -14,6 +14,7 @@ package_end()
 
 add_requires("preloader")
 add_requires("nlohmann_json v3.11.3")
+add_requires("fmt 11.2.0", {configs = {header_only = true}})
 
 target("WorldBookmark")
     set_kind("shared")
@@ -21,7 +22,7 @@ target("WorldBookmark")
     set_strip("all")
     add_files("src/WorldBookmark.cpp", "src/core/*.cpp", "src/storage/*.cpp", "src/game/*.cpp")
     add_includedirs("src")
-    add_packages("preloader", "nlohmann_json")
+    add_packages("preloader", "nlohmann_json", "fmt")
 
     if is_plat("android") then
         set_runtimes("c++_shared")
