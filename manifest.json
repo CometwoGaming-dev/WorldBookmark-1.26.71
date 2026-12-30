@@ -4,7 +4,7 @@
   "author": "World Bookmark Contributors",
   "description": "World-specific coordinate bookmarks for Minecraft Bedrock.",
   "version": "0.2.0-dev",
-  "minecraft_versions": ["1.26.71"],
+  "minecraft_versions": ["1.26.71.1"],
   "entry": "libWorldBookmark.so",
   "overwrite_files": [],
   "overwrite_folders": []
